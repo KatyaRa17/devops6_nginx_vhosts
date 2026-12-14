@@ -1,0 +1,14 @@
+---
+- name: Install nginx with vhosts
+  hosts: webservers
+  remote_user: runner
+  become: yes
+  become_method: sudo
+  gather_facts: no
+  vars:
+    sites:
+      - "mehmat.ru"
+      - "fizfak.ru"
+      - "etis.com"
+  roles:
+    - nginx-vhosts
